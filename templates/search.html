@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - W3Schools{% endblock %}
+
+{% block extra_head %}
+<style>
+    .search-page {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .search-page h1 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    .search-query {
+        color: #04AA6D;
+        font-size: 16px;
+        margin-bottom: 32px;
+    }
+    .search-no-results {
+        color: #888;
+        font-size: 18px;
+        padding: 40px 0;
+    }
+    .search-result {
+        padding: 20px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .search-result:last-child {
+        border-bottom: none;
+    }
+    .search-result-title {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+    .search-result-title a {
+        color: #1a73e8;
+    }
+    .search-result-title a:hover {
+        text-decoration: underline;
+    }
+    .search-result-badge {
+        display: inline-block;
+        background: #04AA6D;
+        color: #fff;
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin-left: 8px;
+        vertical-align: middle;
+        text-transform: uppercase;
+    }
+    .search-result-snippet {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <h1>Search Results</h1>
+    {% if query %}
+    <p class="search-query">Results for: <strong>"{{ query }}"</strong></p>
+    {% endif %}
+
+    {% if results %}
+        {% for result in results %}
+        <div class="search-result">
+            <div class="search-result-title">
+                <a href="/{{ result.language }}/{{ result.slug }}.asp">{{ result.title }}</a>
+                <span class="search-result-badge">
+                    {% if result.language in languages %}
+                        {{ languages[result.language].name }}
+                    {% else %}
+                        {{ result.language|upper }}
+                    {% endif %}
+                </span>
+            </div>
+            <p class="search-result-snippet">{{ result.content|truncate(200, True, '...') }}</p>
+        </div>
+        {% endfor %}
+    {% elif query %}
+        <p class="search-no-results">No results found for "{{ query }}". Try a different search term.</p>
+    {% else %}
+        <p class="search-no-results">Enter a search term above to find tutorials.</p>
+    {% endif %}
+</div>
+{% endblock %}

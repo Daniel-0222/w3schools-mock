@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}W3Schools Online Web Tutorials{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Hero Section */
+    .hero {
+        background: #282A35;
+        text-align: center;
+        padding: 80px 20px 60px;
+    }
+    .hero h1 {
+        color: #fff;
+        font-size: 56px;
+        margin-bottom: 16px;
+    }
+    .hero .subtitle {
+        color: #04AA6D;
+        font-size: 24px;
+        margin-bottom: 32px;
+    }
+    .hero .search-form {
+        margin-bottom: 24px;
+    }
+    .hero .search-form input[type="text"] {
+        width: 400px;
+        max-width: 90%;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+    }
+    .hero .search-form button {
+        background: #04AA6D;
+        color: #fff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-left: 8px;
+    }
+    .hero .begin-link {
+        color: #FFF4A3;
+        font-size: 18px;
+    }
+    .hero .begin-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Language Showcase Sections */
+    .lang-section {
+        padding: 60px 20px;
+        text-align: center;
+    }
+    .lang-section:nth-child(even) {
+        background: #f1f1f1;
+    }
+    .lang-section h2 {
+        font-size: 72px;
+        margin-bottom: 12px;
+    }
+    .lang-section .lang-desc {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 32px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .code-box {
+        background: #282A35;
+        color: #fff;
+        border-left: 4px solid #04AA6D;
+        padding: 24px 32px;
+        text-align: left;
+        max-width: 600px;
+        margin: 0 auto 24px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        white-space: pre-wrap;
+        overflow-x: auto;
+    }
+    .btn-tryit {
+        display: inline-block;
+        background: #04AA6D;
+        color: #fff;
+        padding: 12px 28px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+    }
+    .btn-tryit:hover {
+        background: #059862;
+    }
+
+    /* Section-specific colors */
+    .lang-html h2 { color: #04AA6D; }
+    .lang-css h2 { color: #FFD43B; }
+    .lang-js h2 { color: #333; }
+    .lang-python h2 { color: #04AA6D; }
+    .lang-sql h2 { color: #333; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Learn to Code</h1>
+    <p class="subtitle">With the world's largest web developer site.</p>
+    <div class="search-form">
+        <form action="/search" method="GET">
+            <input type="text" name="q" placeholder="Search our tutorials, e.g. HTML">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    <a href="#where-to-begin" class="begin-link">Not Sure Where To Begin?</a>
+</section>
+
+<!-- HTML Section -->
+<section class="lang-section lang-html">
+    <h2>HTML</h2>
+    <p class="lang-desc">The language for building web pages</p>
+    <div class="code-box">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;HTML Tutorial&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+    <a href="/html/tryit.asp?filename=tryit_intro_html" class="btn-tryit">Try it Yourself &raquo;</a>
+</section>
+
+<!-- CSS Section -->
+<section class="lang-section lang-css">
+    <h2>CSS</h2>
+    <p class="lang-desc">The language for styling web pages</p>
+    <div class="code-box">body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}</div>
+    <a href="/css/tryit.asp?filename=tryit_intro_css" class="btn-tryit">Try it Yourself &raquo;</a>
+</section>
+
+<!-- JavaScript Section -->
+<section class="lang-section lang-js">
+    <h2>JavaScript</h2>
+    <p class="lang-desc">The language for programming web pages</p>
+    <div class="code-box">&lt;button onclick="myFunction()"&gt;Click Me!&lt;/button&gt;
+
+&lt;script&gt;
+function myFunction() {
+  let x = document.getElementById("demo");
+  x.style.fontSize = "25px";
+  x.style.color = "red";
+}
+&lt;/script&gt;</div>
+    <a href="/javascript/tryit.asp?filename=tryit_intro_js" class="btn-tryit">Try it Yourself &raquo;</a>
+</section>
+
+<!-- Python Section -->
+<section class="lang-section lang-python">
+    <h2>Python</h2>
+    <p class="lang-desc">A popular programming language for general-purpose programming</p>
+    <div class="code-box">if 5 > 2:
+  print("Five is greater than two!")</div>
+    <a href="/python/tryit.asp?filename=tryit_intro_python" class="btn-tryit">Try it Yourself &raquo;</a>
+</section>
+
+<!-- SQL Section -->
+<section class="lang-section lang-sql">
+    <h2>SQL</h2>
+    <p class="lang-desc">The language for accessing databases</p>
+    <div class="code-box">SELECT * FROM Customers
+WHERE Country='Mexico';</div>
+    <a href="/sql/tryit.asp?filename=tryit_intro_sql" class="btn-tryit">Try it Yourself &raquo;</a>
+</section>
+
+<section class="lang-section" id="where-to-begin" style="background: #282A35; color: #fff;">
+    <h2 style="color: #fff;">Where To Begin</h2>
+    <p class="lang-desc" style="color: #ddd;">If you don't know where to begin, check out our roadmap for web developers.</p>
+</section>
+{% endblock %}
